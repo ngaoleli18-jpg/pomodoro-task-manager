@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>25:00 - Pomodoro &amp; Task Manager</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main class="app-container">
+            <header class="app-header">
+                <h1>Pomodoro &amp; Study Tracker</h1>
+            </header>
+
+            <!-- Timer Card -->
+             <section class="card timer-card" aria-label="Pomodoro Timer">
+                <div class="mode-buttons" role="group" aria-label="Timer Modes">
+                    <button class="mode-btn active" data-mode="focus" data-time="1500">Focus (25:00)</button>
+                    <button class="mode-btn" data-mode="short" data-time="300">Short Break (05:00)</button>
+                    <button class="mode-btn" data-mode="long" data-time="900">Long Break (15:00)</button>
+                </div>
+
+                <div id="timer-display" class="timer-display">25:00</div>
+
+                <div class="timer-controls">
+                    <button id="start-pause-btn" class="btn primary">Start</button>
+                    <button id="reset-btn" class="btn secondary">Reset</button>
+                </div>
+             </section>
+
+             <!-- Session Stats Bar -->
+              <section class="card status-bar" aria-label="Session Statistics">
+                <p>Sessions Completed: <strong id="session-count">0</strong></p>
+                <button id="reset-stats-btn" class="btn ghost">Reset Stats</button>
+              </section>
+
+              <!-- Task Manager -->
+               <section class="card tasks-card" aria-label="Study Tasks">
+                <h2>Study Tasks</h2>
+                <form id="task-form" class="task-form">
+                    <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Add a study task..."
+                    autocomplete="off"
+                    required
+                    />
+                    <button type="submit" class="btn primary">Add</button>
+                </form>
+
+                <ul id="task-list" class="task-list"></ul>
+               </section>
+        </main>
+
+        <script src="app.js"></script>
+    </body>
+</html>
